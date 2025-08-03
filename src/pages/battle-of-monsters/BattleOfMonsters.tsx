@@ -4,15 +4,18 @@ import { useAppDispatch } from "../../app/hooks"
 import { MonsterBattleCard } from "../../components/monster-battle-card/MonsterBattleCard"
 import { MonstersList } from "../../components/monsters-list/MonstersList"
 import { Title } from "../../components/title/Title"
-import { fetchMonstersData } from "../../reducers/monsters/monsters.actions"
-import { selectMonsters, selectSelectedMonster } from "../../reducers/monsters/monsters.selectors"
+import { fetchMonstersData, fightMonsters } from "../../reducers/monsters/monsters.actions"
+import { selectBattleResult, selectComputerMonster, selectMonsters, selectSelectedMonster } from "../../reducers/monsters/monsters.selectors"
 import { BattleSection, PageContainer, StartBattleButton } from "./BattleOfMonsters.styled"
+import { WinnerDisplay } from "../../components/winner-display/WinnerDisplay"
 
 const BattleOfMonsters = () => {
     const dispatch = useAppDispatch()
 
     const monsters = useSelector(selectMonsters)
     const selectedMonster = useSelector(selectSelectedMonster)
+    const computerMonster = useSelector(selectComputerMonster)
+    const battleResult = useSelector(selectBattleResult)
 
     useEffect(() => {
         dispatch(fetchMonstersData())
@@ -20,6 +23,13 @@ const BattleOfMonsters = () => {
 
     const handleStartBattleClick = () => {
         // Fight!
+
+
+        if(computerMonster && selectedMonster){
+            dispatch(fightMonsters({monster1Id: selectedMonster.id, monster2Id:computerMonster.id}))
+        }else{
+            alert('Select a monster')
+        }
     }
 
     return (
@@ -27,11 +37,11 @@ const BattleOfMonsters = () => {
             <Title>Battle of Monsters</Title>
 
             <MonstersList monsters={monsters} />
-
+            {battleResult && <WinnerDisplay text={`Monster: ${battleResult?.winner.name}`}></WinnerDisplay>}
             <BattleSection>
-                <MonsterBattleCard title={selectedMonster?.name || "Player"}></MonsterBattleCard>
+                <MonsterBattleCard title={selectedMonster?.name || "Player"} monster={selectedMonster}></MonsterBattleCard>
                 <StartBattleButton data-testid="start-battle-button"  disabled={selectedMonster === null} onClick={handleStartBattleClick}>Start Battle</StartBattleButton>
-                <MonsterBattleCard title="Computer"></MonsterBattleCard>
+                <MonsterBattleCard title="Computer" monster={computerMonster}></MonsterBattleCard>
             </BattleSection>
         </PageContainer>
     )

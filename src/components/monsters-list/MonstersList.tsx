@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useAppDispatch } from "../../app/hooks"
 import { Monster } from "../../models/interfaces/monster.interface"
-import { setSelectedMonster } from "../../reducers/monsters/monsters.actions"
+import { clearBattle, setComputerMonster, setSelectedMonster } from "../../reducers/monsters/monsters.actions"
 import { Image, ListTitle, MonsterCard, MonsterName, MonstersSection } from "./MonstersList.styled"
 
 type MonstersListProps = {
@@ -17,6 +17,21 @@ const MonstersList: React.FC<MonstersListProps> = ({ monsters }) => {
         const value = selectedMonsterId === monster.id ? null : monster.id
         setSelectedMonsterId(value)
         dispatch(setSelectedMonster(!value ? null : monster));
+
+        const random = getRandomMonster(monster);
+
+        dispatch(setComputerMonster(!value ? null: monsters[random]))
+        dispatch(clearBattle())
+    }
+
+    const getRandomMonster = (monster: Monster): number => {
+        const index = Math.floor(Math.random() * monsters.length);
+
+        if(monster.id === monsters[index].id){
+            return getRandomMonster(monster);
+        }
+
+        return index
     }
 
     return (

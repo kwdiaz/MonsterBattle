@@ -1,5 +1,5 @@
 import styled from "@emotion/styled"
-import { Card, LinearProgress, linearProgressClasses, Typography } from "@mui/material"
+import { Card, LinearProgress, linearProgressClasses, Typography, Divider } from "@mui/material"
 import { colors } from "../../constants/colors"
 
 export const BattleMonsterCard = styled(Card, { shouldForwardProp: (prop) => prop !== "centralized" })<{ centralized?: boolean; }>(({ centralized }) => ({
@@ -12,15 +12,18 @@ export const BattleMonsterCard = styled(Card, { shouldForwardProp: (prop) => pro
     display: centralized ? 'flex' : 'auto',
     alignItems: centralized ? 'center' : 'auto',
     justifyContent: centralized ? 'center' : 'auto',
+    flexDirection: "column"
 }))
   
 export const BattleMonsterTitle = styled(Typography)(() => ({
     fontFamily: 'Roboto',
     fontStyle: 'normal',
     fontWeight: '400',
-    fontSize: '36px',
+    fontSize: '22px',
     lineHeight: '42px',
     color: colors.black,
+    width: '100%',
+    textAlign: "left"
 }))
 
 export const ProgressBar = styled(LinearProgress)(() => ({
@@ -34,3 +37,14 @@ export const ProgressBar = styled(LinearProgress)(() => ({
         backgroundColor: colors.progressColor,
     },
 }));
+
+export const MonsterBattleImage = styled.img(() => ({
+    borderRadius: '7px',
+    width: '283px',
+    height: '178px',
+    marginBottom: '14px'
+  }));
+
+  export const MonsterBattleDivider = styled(Divider)(() => ({
+    width: '100%',
+  }));

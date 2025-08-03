@@ -1,12 +1,17 @@
-import { fetchMonstersData, setSelectedMonster } from './monsters.actions';
+import { fetchMonstersData, fightMonsters, setSelectedMonster } from './monsters.actions';
 import { monstersReducer } from './monsters.reducer';
 import monstersData from '../../../data/monsters.json';
+import battleResult  from '../../../data/battleResult.json';
+import { BattleResult } from '../../models/interfaces/monster.interface';
+
 
 describe('Monsters Reducer', () => {
   it('should return the initial state', () => {
     expect(monstersReducer(undefined, { type: undefined })).toEqual({
       monsters: [],
       selectedMonster: null,
+      computerMonster: null,
+      battleResult: null
     });
   });
 
@@ -52,6 +57,21 @@ describe('Monsters Reducer', () => {
     expect(state).toEqual(
       expect.objectContaining({
         selectedMonster: monstersData.monsters[0],
+      }),
+    );
+  });
+
+  it('should add the battle result', () => {
+    const action = {
+      type: fightMonsters.fulfilled,
+      payload: battleResult.batlleResult,
+
+    };
+
+    const state = monstersReducer(undefined, action);
+    expect(state).toEqual(
+      expect.objectContaining({
+        battleResult: battleResult.batlleResult,
       }),
     );
   });

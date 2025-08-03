@@ -1,18 +1,33 @@
 import { createReducer } from '@reduxjs/toolkit';
-import { Monster } from '../../models/interfaces/monster.interface';
-import { fetchMonstersData, setSelectedMonster } from './monsters.actions';
+import { Monster, BattleResult } from '../../models/interfaces/monster.interface';
+import { clearBattle, fetchMonstersData, fightMonsters, setComputerMonster, setSelectedMonster } from './monsters.actions';
 
 interface MonsterState {
   monsters: Monster[];
   selectedMonster: Monster | null;
+  computerMonster: Monster | null;
+  battleResult: BattleResult | null;
 }
 
 const initialState: MonsterState = {
   monsters: [],
   selectedMonster: null,
+  computerMonster: null,
+  battleResult: null,
 };
 
 export const monstersReducer = createReducer(initialState, (builder) => {
+
+  builder.addCase(fightMonsters.fulfilled, (state, action) => ({
+    ...state,
+   battleResult: action.payload
+  }));
+
+  builder.addCase(clearBattle, (state, action) => ({
+    ...state,
+    battleResult: null,
+  }));
+
   builder.addCase(fetchMonstersData.pending, (state) => ({
     ...state,
     monsters: [],
@@ -32,4 +47,11 @@ export const monstersReducer = createReducer(initialState, (builder) => {
     ...state,
     selectedMonster: action.payload,
   }));
+
+  builder.addCase(setComputerMonster, (state, action) => ({
+    ...state,
+    computerMonster: action.payload,
+  }));
+
+  
 });
